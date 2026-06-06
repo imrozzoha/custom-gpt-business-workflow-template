@@ -1,0 +1,196 @@
+openapi: "3.1.0"
+
+# ==============================================================================
+# ILLUSTRATIVE EXAMPLE ONLY
+# This schema is for demonstration purposes. It does NOT connect to a real API.
+# Do not use this schema in production without replacing all placeholder values
+# and configuring proper authentication.
+#
+# Authentication must be configured in the Custom GPT's Authentication section,
+# not hardcoded in this schema. See actions-security-notes.md.
+# ==============================================================================
+
+info:
+  title: Business Record Lookup API (Example)
+  description: |
+    Sample OpenAPI schema illustrating the format expected by the OpenAI Custom GPT
+    Actions feature. This schema describes a mock business record lookup service.
+
+    THIS IS AN EXAMPLE ONLY. Replace all placeholder values and endpoints with
+    your actual API before use. Configure authentication in the GPT's Authentication
+    section — never hardcode credentials here.
+  version: "1.0.0"
+  contact:
+    name: AI Automation Marketplace
+    url: https://ai.imrozzoha.com
+
+servers:
+  - url: https://api.example.com/v1
+    description: |
+      EXAMPLE ONLY — replace with your actual API base URL.
+      This URL does not resolve to a real service.
+
+# ==============================================================================
+# Authentication note:
+# In a real implementation, configure authentication in the GPT's "Authentication"
+# section using API Key, OAuth 2.0, or Bearer Token.
+# Do NOT hardcode credentials in this schema file.
+# ==============================================================================
+
+paths:
+
+  /orders/{orderId}:
+    get:
+      operationId: getOrderById
+      summary: Look up an order by ID
+      description: |
+        Returns the current status and summary of a specific order.
+        This is a read-only lookup — no data is modified.
+
+        EXAMPLE ONLY — replace this endpoint and response structure with your
+        actual API definition.
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          description: The unique order identifier (e.g. ORD-12345)
+          schema:
+            type: string
+            example: "ORD-12345"
+      responses:
+        "200":
+          description: Order found — returns status and summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderSummary"
+              example:
+                orderId: "ORD-12345"
+                status: "Processing"
+                customerName: "Sample Customer"
+                createdAt: "2026-06-01"
+                estimatedDispatch: "2026-06-08"
+                items:
+                  - description: "Widget A"
+                    quantity: 2
+        "404":
+          description: Order not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthorised — invalid or missing API key
+
+  /customers/{customerId}/status:
+    get:
+      operationId: getCustomerStatus
+      summary: Look up a customer account status
+      description: |
+        Returns the account status of a customer by their ID.
+        Read-only. Does not expose personal financial or sensitive data.
+
+        EXAMPLE ONLY — replace with your actual customer status endpoint.
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          description: The unique customer identifier
+          schema:
+            type: string
+            example: "CUST-7890"
+      responses:
+        "200":
+          description: Customer found — returns account status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomerStatus"
+              example:
+                customerId: "CUST-7890"
+                accountStatus: "Active"
+                planTier: "Standard"
+                since: "2025-03-15"
+        "404":
+          description: Customer not found
+        "401":
+          description: Unauthorised
+
+components:
+  schemas:
+
+    OrderSummary:
+      type: object
+      description: Summary of an order — EXAMPLE schema, replace with your real model
+      properties:
+        orderId:
+          type: string
+          description: Unique order identifier
+        status:
+          type: string
+          description: Current order status
+          enum: ["Pending", "Processing", "Dispatched", "Delivered", "Cancelled"]
+        customerName:
+          type: string
+          description: Customer name (display only)
+        createdAt:
+          type: string
+          format: date
+          description: Date the order was created
+        estimatedDispatch:
+          type: string
+          format: date
+          description: Estimated dispatch date
+        items:
+          type: array
+          description: Line items in the order
+          items:
+            type: object
+            properties:
+              description:
+                type: string
+              quantity:
+                type: integer
+
+    CustomerStatus:
+      type: object
+      description: Customer account status — EXAMPLE schema, replace with your real model
+      properties:
+        customerId:
+          type: string
+        accountStatus:
+          type: string
+          enum: ["Active", "Suspended", "Closed"]
+        planTier:
+          type: string
+        since:
+          type: string
+          format: date
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Short error code
+        message:
+          type: string
+          description: Human-readable error message
+
+  # ===========================================================================
+  # Security scheme — EXAMPLE ONLY
+  # In a real Custom GPT Action, set authentication via the GPT's
+  # Authentication configuration section, not here.
+  # ===========================================================================
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: |
+        API key for authentication. In a production Custom GPT Action, configure
+        this in the GPT's Authentication section — do not hardcode the key here.
+
+# Apply the security scheme globally (illustrative — configure in GPT auth section)
+security:
+  - ApiKeyAuth: []

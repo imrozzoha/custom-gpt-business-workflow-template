@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Client-specific files (keep private, never commit to this public repo)
+docs/client-*/
+docs/*-private*
+docs/*-confidential*
+*-client.md
+*-private.md
+*.env
+*.key
+*.pem
+*.secret
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
